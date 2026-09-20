@@ -1195,96 +1195,268 @@ a {
 }
 
 
-/* =========================================================
-   TIMELINE
-========================================================= */
+/* =========================================
+   MEMORY TIMELINE
+========================================= */
 
-.timeline {
+.memory-timeline {
     position: relative;
-
-    max-width: 850px;
-
-    margin: 0 auto;
-
-    padding-left: 60px;
+    width: 100%;
+    max-width: 1180px;
+    margin: 80px auto 0;
+    padding: 20px 0 80px;
 }
 
-.timeline::before {
+/* Center dashed line */
+
+.memory-timeline::before {
     content: "";
-
     position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
 
-    left: 17px;
-    top: 5px;
-    bottom: 5px;
-
-    width: 2px;
-
-    background: #f0dce1;
+    background: repeating-linear-gradient(
+        to bottom,
+        #e9cbd6 0,
+        #e9cbd6 14px,
+        transparent 14px,
+        transparent 24px
+    );
 }
 
-.timeline-item {
+
+/* =========================================
+   MEMORY CARD
+========================================= */
+
+.memory-card {
     position: relative;
 
-    padding-bottom: 55px;
+    width: calc(50% - 70px);
+    padding: 28px 30px 38px;
+
+    margin-bottom: 100px;
+
+    border-radius: 26px;
+    border: 1px solid rgba(120, 80, 100, 0.10);
+
+    box-shadow:
+        0 20px 45px rgba(90, 55, 75, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-.timeline-item:last-child {
-    padding-bottom: 0;
+.memory-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 25px 55px rgba(90, 55, 75, 0.12);
 }
 
-.timeline-dot {
+
+/* Left / Right positioning */
+
+.memory-left {
+    margin-right: auto;
+}
+
+.memory-right {
+    margin-left: auto;
+}
+
+
+/* =========================================
+   CARD CONNECTORS
+========================================= */
+
+.memory-card::after {
+    content: "";
     position: absolute;
 
-    left: -60px;
+    top: 38px;
 
-    width: 36px;
-    height: 36px;
+    width: 55px;
+    height: 2px;
 
+    background: #e9cbd6;
+}
+
+
+/* Left cards connect toward center */
+
+.memory-left::after {
+    right: -55px;
+}
+
+
+/* Right cards connect toward center */
+
+.memory-right::after {
+    left: -55px;
+}
+
+
+/* =========================================
+   CARD COLORS
+========================================= */
+
+.memory-pink {
+    background: #fff0f5;
+}
+
+.memory-lavender {
+    background: #f3efff;
+}
+
+.memory-peach {
+    background: #fff1e6;
+}
+
+.memory-mint {
+    background: #eaf9f2;
+}
+
+.memory-yellow {
+    background: #fff8e8;
+}
+
+
+/* =========================================
+   META
+========================================= */
+
+.memory-meta {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 9px;
 
-    border: 5px solid white;
+    margin-bottom: 18px;
+
+    color: #8f7c87;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.memory-dot {
+    width: 10px;
+    height: 10px;
 
     border-radius: 50%;
 
-    background: var(--pink-soft);
+    background: #e985aa;
 
-    box-shadow: 0 0 0 1px #eddde1;
-
-    color: var(--pink);
-
-    font-size: 0.7rem;
+    box-shadow:
+        0 0 0 6px rgba(233, 133, 170, 0.12);
 }
 
-.timeline-content span {
-    color: var(--pink);
 
-    font-size: 0.68rem;
-    font-weight: 850;
+/* =========================================
+   TITLE
+========================================= */
 
-    letter-spacing: 1.5px;
+.memory-card h3 {
+    margin: 0 0 18px;
 
-    text-transform: uppercase;
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(25px, 2.3vw, 34px);
+
+    line-height: 1.25;
+
+    letter-spacing: -0.5px;
+
+    color: #493d46;
 }
 
-.timeline-content h3 {
-    margin-top: 5px;
 
-    font-family: Georgia, serif;
+/* =========================================
+   DESCRIPTION
+========================================= */
 
-    font-size: 1.75rem;
+.memory-card p {
+    margin: 0;
+
+    color: #796d75;
+
+    font-size: 17px;
+
+    line-height: 1.7;
 }
 
-.timeline-content p {
-    margin-top: 6px;
 
-    color: var(--text);
+/* =========================================
+   HEART
+========================================= */
 
-    font-size: 0.95rem;
+.memory-heart {
+    position: absolute;
+
+    right: 24px;
+    bottom: 18px;
+
+    color: #e781a5;
+
+    font-size: 25px;
 }
 
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 800px) {
+
+    .memory-timeline {
+        margin-top: 50px;
+        padding-left: 25px;
+    }
+
+    /* Move timeline to left */
+
+    .memory-timeline::before {
+        left: 0;
+        transform: none;
+    }
+
+    .memory-card {
+        width: calc(100% - 25px);
+
+        margin-left: 25px;
+        margin-right: 0;
+
+        margin-bottom: 60px;
+
+        padding: 24px 22px 35px;
+    }
+
+    .memory-left,
+    .memory-right {
+        margin-left: 25px;
+        margin-right: 0;
+    }
+
+    /* All connectors point left */
+
+    .memory-card::after {
+        left: -25px;
+        right: auto;
+
+        width: 25px;
+    }
+
+    .memory-card h3 {
+        font-size: 25px;
+    }
+
+    .memory-card p {
+        font-size: 15px;
+    }
+}
 
 /* =========================================================
    FINAL
