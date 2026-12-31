@@ -235,8 +235,7 @@ eventBtn.addEventListener("click", function () {
     } else if (currentDate === targetAnniDate) {
         window.location.href = "anniversary.html";
     } else if (currentDate === newYearDate){
-        window.location.href = "https://jishnucode2.github.io/newYear2027/"
-    }
+        window.location.href = "https://jishnucode2.github.io/newYear2027/";
     } else {
         window.location.href = "games.html";
     }
