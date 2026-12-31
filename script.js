@@ -207,7 +207,8 @@ const specialEventCard = document.getElementById("special-event-card");
 
 const isEventDay =
     currentDate === targetEventDate ||
-    currentDate === targetAnniDate;
+    currentDate === targetAnniDate ||
+    currentDate === newYearDate;
 
 // Event navigation button
 eventBtn.style.display = "inline-block";
