@@ -128,25 +128,54 @@
 
 
             <!-- HERO HEART -->
-
             <div class="hero-visual">
-
                 <div class="glow-circle"></div>
-
-                <div class="hero-heart">
-                    <span>♥</span>
+            
+                <div class="hero-heart" aria-hidden="true">
+                    <svg viewBox="0 0 240 220" role="img" aria-label="Heart">
+                        <defs>
+                            <linearGradient id="heroHeartGrad" x1="15%" y1="5%" x2="85%" y2="100%">
+                                <stop offset="0%" stop-color="#f37a94" />
+                                <stop offset="55%" stop-color="#e35171" />
+                                <stop offset="100%" stop-color="#cf3658" />
+                            </linearGradient>
+                            <filter id="heroHeartShadow" x="-25%" y="-20%" width="150%" height="155%">
+                                <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#c22f4c" flood-opacity="0.26" />
+                            </filter>
+                        </defs>
+                        <path
+                            fill="url(#heroHeartGrad)"
+                            filter="url(#heroHeartShadow)"
+                            d="M120 206
+                               C114 202 22 142 22 72
+                               C22 36 49 12 81 12
+                               C101 12 113 22 120 35
+                               C127 22 139 12 159 12
+                               C191 12 218 36 218 72
+                               C218 142 126 202 120 206 Z"
+                        />
+                        <path
+                            fill="rgba(255, 255, 255, 0.28)"
+                            d="M120 128
+                               C118 126 96 111 96 95
+                               C96 86 102 80 110 80
+                               C115 80 118 83 120 86
+                               C122 83 125 80 130 80
+                               C138 80 144 86 144 95
+                               C144 111 122 126 120 128 Z"
+                        />
+                    </svg>
                 </div>
-
+            
                 <div class="floating-card card-one">
                     <span>✨</span>
                     My favorite person
                 </div>
-
+            
                 <div class="floating-card card-two">
                     <span>🔐</span>
                     Just for you
                 </div>
-
             </div>
 
         </div>
