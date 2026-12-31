@@ -192,15 +192,15 @@ countdownModal.addEventListener("click", function (e) {
 
 // ---- EVENT BUTTON CODE
 
-const targetEventDate = "2026-08-01";
-const targetAnniDate = "2026-09-20";
+const targetEventDate = "08-01";
+const targetAnniDate = "09-20";
+const newYearDate = "12-31";
 
 const today = new Date();
-const year = today.getFullYear();
 const month = String(today.getMonth() + 1).padStart(2, "0");
 const day = String(today.getDate()).padStart(2, "0");
 
-const currentDate = `${year}-${month}-${day}`;
+const currentDate = `${month}-${day}`;
 
 const eventBtn = document.getElementById("event-day-btn");
 const specialEventCard = document.getElementById("special-event-card");
@@ -234,6 +234,9 @@ eventBtn.addEventListener("click", function () {
         window.location.href = "nationalday.html";
     } else if (currentDate === targetAnniDate) {
         window.location.href = "anniversary.html";
+    } else if (currentDate === newYearDate){
+        window.location.href = "https://jishnucode2.github.io/newYear2027/"
+    }
     } else {
         window.location.href = "games.html";
     }
