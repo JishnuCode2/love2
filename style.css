@@ -623,12 +623,9 @@ a {
 /* =========================================================
    HERO VISUAL
 ========================================================= */
-
 .hero-visual {
     position: relative;
-
     min-height: 520px;
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -636,113 +633,49 @@ a {
 
 .glow-circle {
     position: absolute;
-
     width: 450px;
     height: 450px;
-
     border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle,
-            #ffd5df 0%,
-            #ffeaf0 48%,
-            rgba(255, 234, 240, 0) 72%
-        );
-
+    background: radial-gradient(
+        circle,
+        #ffd5df 0%,
+        #ffeaf0 48%,
+        rgba(255, 234, 240, 0) 72%
+    );
     animation: glowPulse 5s ease-in-out infinite;
 }
 
 .hero-heart {
     position: relative;
     z-index: 3;
-
-    width: 225px;
-    height: 225px;
-
-    transform: rotate(-45deg);
-
-    border-radius: 28px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #ee6b86,
-            #d83f60
-        );
-
-    box-shadow:
-        20px 30px 70px rgba(194, 47, 76, 0.25);
+    width: min(390px, 82vw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.hero-heart::before,
-.hero-heart::after {
-    content: "";
-
-    position: absolute;
-
-    width: 225px;
-    height: 225px;
-
-    border-radius: 50%;
-
-    background: linear-gradient(
-        135deg,
-        #ee6b86,
-        #d83f60
-    );
-}
-
-.hero-heart::before {
-    top: -112px;
-    left: 0;
-}
-
-.hero-heart::after {
-    top: 0;
-    left: 112px;
-}
-
-.hero-heart span {
-    position: absolute;
-
-    z-index: 5;
-
-    top: 67px;
-    left: 75px;
-
-    transform: rotate(45deg);
-
-    color: rgba(255,255,255,0.25);
-
-    font-size: 5rem;
+.hero-heart svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
 }
 
 .floating-card {
     position: absolute;
     z-index: 10;
-
     padding: 14px 18px;
-
     display: flex;
     align-items: center;
     gap: 9px;
-
-    border: 1px solid rgba(255,255,255,0.8);
-
+    border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 14px;
-
-    background: rgba(255,255,255,0.94);
-
+    background: rgba(255, 255, 255, 0.94);
     box-shadow: var(--shadow-md);
-
     color: var(--ink);
-
     font-size: 0.78rem;
     font-weight: 700;
-
     backdrop-filter: blur(12px);
-
     animation: floating 4s ease-in-out infinite;
 }
 
@@ -754,7 +687,6 @@ a {
 .card-two {
     bottom: 75px;
     left: 0;
-
     animation-delay: -2s;
 }
 
